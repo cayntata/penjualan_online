@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Waktu pembuatan: 23 Feb 2026 pada 03.05
+-- Waktu pembuatan: 13 Bulan Mei 2026 pada 06.14
 -- Versi server: 8.0.30
 -- Versi PHP: 8.1.10
 
@@ -40,9 +40,8 @@ CREATE TABLE `barang` (
 --
 
 INSERT INTO `barang` (`kode_brg`, `nama_brg`, `merk`, `harga`, `jumlah`) VALUES
-('675', 'boneka ', 'irok', 34000, 9),
-('8654', 'sofa', 'mayore', 1000000, 7),
-('980', 'giok', 'luwar', 5000000, 22);
+('12345', 'buku tulis', 'dior', 100000, 20),
+('256745', 'tas sekolah', 'miyako', 354000, 19);
 
 -- --------------------------------------------------------
 
@@ -76,16 +75,6 @@ ALTER TABLE `barang`
 ALTER TABLE `transaksi`
   ADD PRIMARY KEY (`kode_transaksi`),
   ADD UNIQUE KEY `kode_brg` (`kode_brg`);
-
---
--- Ketidakleluasaan untuk tabel pelimpahan (Dumped Tables)
---
-
---
--- Ketidakleluasaan untuk tabel `transaksi`
---
-ALTER TABLE `transaksi`
-  ADD CONSTRAINT `transaksi_ibfk_1` FOREIGN KEY (`kode_brg`) REFERENCES `barang` (`kode_brg`) ON DELETE RESTRICT ON UPDATE RESTRICT;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
